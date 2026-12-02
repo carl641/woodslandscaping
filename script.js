@@ -292,7 +292,9 @@ document.addEventListener('DOMContentLoaded', () => {
   let index = 0;
   let timer;
 
-  slides.forEach((_, i) => {
+  slides.forEach((slide, i) => {
+    const img = slide.querySelector('img');
+    if (img) slide.style.setProperty('--slide-bg', 'url("' + img.getAttribute('src') + '")');
     const dot = document.createElement('button');
     dot.type = 'button';
     dot.setAttribute('aria-label', 'Show photo ' + (i + 1));
