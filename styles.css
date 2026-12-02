@@ -1497,3 +1497,78 @@ img {
     height: 240px;
   }
 }
+
+/* About photo slider */
+.about-slider {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  background: var(--color-bg-dark);
+  aspect-ratio: 4 / 3;
+}
+.about-slider-track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.5s ease;
+}
+.about-slide {
+  flex: 0 0 100%;
+  height: 100%;
+}
+.home-about-image .about-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 0;
+  box-shadow: none;
+}
+.about-slider-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.5);
+  color: #fff;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background var(--transition);
+}
+.about-slider-btn:hover { background: var(--color-primary); }
+.about-slider-btn.prev { left: 12px; }
+.about-slider-btn.next { right: 12px; }
+.about-slider-dots {
+  position: absolute;
+  bottom: 12px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+.about-slider-dots button {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.6);
+  cursor: pointer;
+}
+.about-slider-dots button.active { background: var(--color-accent); }
+
+/* Services poster */
+.services-poster {
+  max-width: 900px;
+  margin: 48px auto 0;
+}
+.services-poster img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+}
