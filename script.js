@@ -281,3 +281,48 @@ document.addEventListener('DOMContentLoaded', () => {
   initHeroSlider();
   initLightbox();
 });
+
+// About photo slider
+(function () {
+  const slider = document.querySelector('.about-slider');
+  if (!slider) return;
+  const track = slider.querySelector('.about-slider-track');
+  const slides = slider.querySelectorAll('.about-slide');
+  const dotsWrap = slider.querySelector('.about-slider-dots');
+  let index = 0;
+  let timer;
+
+  slides.forEach((_, i) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.setAttribute('aria-label', 'Show photo ' + (i + 1));
+    dot.addEventListener('click', () => { go(i); restart(); });
+    dotsWrap.appendChild(dot);
+  });
+  const dots = dotsWrap.querySelectorAll('button');
+
+  function go(i) {
+    index = (i + slides.length) % slides.length;
+    track.style.transform = 'translateX(-' + index * 100 + '%)';
+    dots.forEach((d, j) => d.classList.toggle('active', j === index));
+  }
+  function restart() {
+    clearInterval(timer);
+    timer = setInterval(() => go(index + 1), 5000);
+  }
+
+  slider.querySelector('.prev').addEventListener('click', () => { go(index - 1); restart(); });
+  slider.querySelector('.next').addEventListener('click', () => { go(index + 1); restart(); });
+  slider.addEventListener('mouseenter', () => clearInterval(timer));
+  slider.addEventListener('mouseleave', restart);
+
+  let startX = 0;
+  slider.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+  slider.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 40) { go(index + (dx < 0 ? 1 : -1)); restart(); }
+  });
+
+  go(0);
+  restart();
+})();
