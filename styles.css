@@ -686,6 +686,10 @@ img {
   padding: 80px 0;
 }
 
+.home-recent-work {
+  padding: 80px 0;
+}
+
 .home-blog {
   padding: 80px 0;
   background: var(--color-bg-alt);
